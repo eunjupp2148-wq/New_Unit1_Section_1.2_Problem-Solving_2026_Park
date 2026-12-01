@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 1_Section 1.2_Problem-Solving_2026_Park — Properties of Exponents</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #070a13;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+    
+    sup {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+      top: -0.55em;
+      font-weight: 600;
+    }
+
+    .math-serif {
+      font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', Georgia, serif;
+    }
+    .fraction {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      padding: 0 4px;
+      line-height: 1.05;
+    }
+    .fraction .top {
+      border-bottom: 2px solid currentColor;
+      padding-bottom: 2px;
+    }
+    .fraction .bottom {
+      padding-top: 2px;
+    }
+    .scaffold-btn.active {
+      box-shadow: 0 0 16px rgba(99, 102, 241, 0.45);
+      border-color: rgba(129, 140, 248, 0.9) !important;
+      transform: translateY(-1px);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.6);
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(71, 85, 105, 0.6);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#070a13] text-slate-100 selection:bg-indigo-500 selection:text-white">
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80 px-4 lg:px-8 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Brand & Title -->
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center shadow-lg shadow-indigo-500/20 font-black text-white text-lg">
+          M
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">Montana M090</span>
+            <span class="text-slate-600">•</span>
+            <span class="text-xs text-slate-400 font-medium">Introductory Algebra</span>
+          </div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">Unit 1_Section 1.2_Problem-Solving_2026_Park</h1>
+        </div>
+      </div>
+
+      <!-- Quick Action Badges & Voice Indicator -->
+      <div class="flex items-center space-x-2 sm:space-x-3 text-xs">
+        
+        <!-- Scratchpad Open Button -->
+        <button id="scratchpadBtn" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition font-semibold" title="Open Scratchpad">
+          <span>✏️</span>
+          <span class="hidden sm:inline">Scratchpad</span>
+        </button>
+
+        <!-- Lady's Voice Toggle / Audio Status -->
+        <button id="voiceNarrateBtn" class="bg-purple-950/40 hover:bg-purple-900/50 text-purple-300 border border-purple-800/60 px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition font-semibold" title="Listen to Lady's Voice Narration">
+          <svg class="w-4 h-4 text-purple-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"/></svg>
+          <span class="hidden sm:inline">Lady's Voice</span>
+        </button>
+
+        <!-- Mastery Badge -->
+        <div class="bg-emerald-950/60 border border-emerald-800/60 px-3 py-1.5 rounded-lg text-emerald-300 font-bold flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          <span>Mastery: <span id="masteryScore">0</span> / 10</span>
+        </div>
+
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- Left Sidebar: Problem Navigation & Rules Index (4 Cols) -->
+    <aside class="lg:col-span-4 space-y-4">
+      
+      <!-- Category Filter Tabs -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3 shadow-md">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 block px-1">Filter by Exponent Topic</span>
+        <div class="grid grid-cols-2 gap-1 text-xs">
+          <button data-filter="all" class="filter-tab active py-1.5 px-2 rounded-lg font-semibold bg-indigo-600 text-white transition text-center">
+            All (10)
+          </button>
+          <button data-filter="zero_neg" class="filter-tab py-1.5 px-2 rounded-lg font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition text-center">
+            Zero &amp; Neg (5)
+          </button>
+          <button data-filter="product_power" class="filter-tab py-1.5 px-2 rounded-lg font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition text-center">
+            Product &amp; Power (3)
+          </button>
+          <button data-filter="multistep" class="filter-tab py-1.5 px-2 rounded-lg font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition text-center">
+            Multi-Step (2)
+          </button>
+        </div>
+      </div>
+
+      <!-- Problem List -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 shadow-md space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Section 1.2 Exercises</span>
+          <span class="text-[11px] text-slate-500">Workbook Pages 8–11</span>
+        </div>
+
+        <div id="problemList" class="space-y-2 max-h-[500px] overflow-y-auto custom-scrollbar pr-1">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Exponent Rules Reference Card -->
+      <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-4 space-y-2 text-xs">
+        <span class="font-bold text-amber-300 flex items-center gap-1.5 uppercase tracking-wider text-[11px]">
+          <span>⚡</span>
+          <span>Section 1.2 Core Rules Quick Ref</span>
+        </span>
+        <ul class="space-y-1 text-slate-300 leading-relaxed font-mono text-[11px]">
+          <li>• <strong>Zero Power:</strong> <em>a</em><sup>0</sup> = 1 (<em>a</em> &ne; 0)</li>
+          <li>• <strong>Product Rule:</strong> <em>a</em><sup><em>m</em></sup> &middot; <em>a</em><sup><em>n</em></sup> = <em>a</em><sup><em>m</em>+<em>n</em></sup></li>
+          <li>• <strong>Quotient Rule:</strong> <em>a</em><sup><em>m</em></sup> / <em>a</em><sup><em>n</em></sup> = <em>a</em><sup><em>m</em>&minus;<em>n</em></sup></li>
+          <li>• <strong>Power of Power:</strong> (<em>a</em><sup><em>m</em></sup>)<sup><em>n</em></sup> = <em>a</em><sup><em>m</em>&middot;<em>n</em></sup></li>
+          <li>• <strong>Power of Product:</strong> (<em>ab</em>)<sup><em>n</em></sup> = <em>a</em><sup><em>n</em></sup><em>b</em><sup><em>n</em></sup></li>
+          <li>• <strong>Negative Power:</strong> <em>a</em><sup>&minus;<em>m</em></sup> = 1 / <em>a</em><sup><em>m</em></sup></li>
+          <li>• <strong>Fraction Flip:</strong> (<em>a</em>/<em>b</em>)<sup>&minus;<em>n</em></sup> = (<em>b</em>/<em>a</em>)<sup><em>n</em></sup></li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <!-- Right Workspace Area: Interactive Problem & 6-Tier Scaffolding (8 Cols) -->
+    <section class="lg:col-span-8 space-y-6">
+
+      <!-- Active Problem Card -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+        
+        <!-- Top Status Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4 mb-5">
+          <div class="flex items-center space-x-2">
+            <span id="activeProblemNumber" class="text-xs font-black px-2.5 py-1 rounded-md bg-indigo-950 border border-indigo-700/60 text-indigo-300 font-mono">
+              Problem 1 of 10
+            </span>
+            <span id="activeProblemCategory" class="text-xs font-semibold text-slate-400">
+              Workbook Page 8 • Zero Exponent Rule
+            </span>
+          </div>
+
+          <div class="flex items-center space-x-2">
+            <button id="prevProbBtn" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-semibold transition">
+              &larr; Prev
+            </button>
+            <button id="nextProbBtn" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold transition">
+              Next &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem Header & Mathematical Prompt -->
+        <div class="space-y-4">
+          <h2 id="activeProblemTitle" class="text-base sm:text-lg font-bold text-white leading-snug">
+            Evaluate and simplify the expression:
+          </h2>
+
+          <!-- Large Mathematical Expression Container -->
+          <div class="p-6 rounded-2xl bg-slate-950/90 border border-slate-800 flex items-center justify-center min-h-[110px] shadow-inner text-center">
+            <div id="activeProblemMath" class="math-serif text-3xl sm:text-4xl text-white font-bold tracking-wide">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Self-Check Input Form -->
+        <div class="mt-6 pt-5 border-t border-slate-800/80">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <label for="studentAnswerInput" class="text-xs font-bold text-slate-300 flex items-center gap-1.5">
+              <span>✍️</span>
+              <span>Try It By Yourself:</span>
+            </label>
+            <span class="text-[11px] text-slate-400 italic">Type your final answer to verify mastery</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input 
+              id="studentAnswerInput" 
+              type="text" 
+              placeholder="e.g., 8, 1, 6x^2y^5, 2x^5z^5/(3y^4)..."
+              class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500 font-mono transition"
+            >
+            <button id="checkAnswerBtn" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs px-5 py-2.5 rounded-xl transition flex items-center justify-center gap-1.5 shadow-md">
+              <span>Check Answer</span>
+            </button>
+          </div>
+
+          <!-- Instant Feedback Alert Box -->
+          <div id="answerFeedback" class="mt-3 hidden text-xs p-3 rounded-xl border transition-all duration-300">
+            <!-- Feedback injected via JS -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 6-Tier Differentiated Scaffolding Help Center -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 shadow-xl space-y-4">
+        
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+              <span>Differentiated Help Selection</span>
+            </h3>
+            <p class="text-xs text-slate-400">Choose from 4 levels of hints, final answer, or complete solution:</p>
+          </div>
+          <span id="activeHelpBadge" class="text-xs px-2.5 py-1 rounded-md bg-amber-950/80 border border-amber-800/60 text-amber-300 font-bold">
+            Hint 1 Selected
+          </span>
+        </div>
+
+        <!-- 6 Level Selection Buttons: 4 Levels of Hints + Final Answer + Complete Solution -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs font-semibold">
+          
+          <!-- Hint 1: Concept -->
+          <button id="btnHint1" data-scaffold="hint1" class="scaffold-btn active p-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-amber-950/40 text-slate-200 flex flex-col items-center justify-center gap-1 transition text-center">
+            <span class="text-amber-400 text-sm">💡</span>
+            <span>Hint 1</span>
+            <span class="text-[10px] text-slate-400 font-normal">Key Concept</span>
+          </button>
+
+          <!-- Hint 2: Setup -->
+          <button id="btnHint2" data-scaffold="hint2" class="scaffold-btn p-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-sky-950/40 text-slate-200 flex flex-col items-center justify-center gap-1 transition text-center">
+            <span class="text-sky-400 text-sm">🔍</span>
+            <span>Hint 2</span>
+            <span class="text-[10px] text-slate-400 font-normal">Step Setup</span>
+          </button>
+
+          <!-- Hint 3: Execution -->
+          <button id="btnHint3" data-scaffold="hint3" class="scaffold-btn p-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-indigo-950/40 text-slate-200 flex flex-col items-center justify-center gap-1 transition text-center">
+            <span class="text-indigo-400 text-sm">⚙️</span>
+            <span>Hint 3</span>
+            <span class="text-[10px] text-slate-400 font-normal">Execution</span>
+          </button>
+
+          <!-- Hint 4: Simplification -->
+          <button id="btnHint4" data-scaffold="hint4" class="scaffold-btn p-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-purple-950/40 text-slate-200 flex flex-col items-center justify-center gap-1 transition text-center">
+            <span class="text-purple-400 text-sm">🎯</span>
+            <span>Hint 4</span>
+            <span class="text-[10px] text-slate-400 font-normal">Simplify</span>
+          </button>
+
+          <!-- Final Answer -->
+          <button id="btnAnswer" data-scaffold="answer" class="scaffold-btn p-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-emerald-950/40 text-slate-200 flex flex-col items-center justify-center gap-1 transition text-center">
+            <span class="text-emerald-400 text-sm">✅</span>
+            <span>Final Answer</span>
+            <span class="text-[10px] text-slate-400 font-normal">Result Only</span>
+          </button>
+
+          <!-- Complete Solution -->
+          <button id="btnSolution" data-scaffold="solution" class="scaffold-btn p-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-rose-950/40 text-slate-200 flex flex-col items-center justify-center gap-1 transition text-center">
+            <span class="text-rose-400 text-sm">📝</span>
+            <span>Complete</span>
+            <span class="text-[10px] text-slate-400 font-normal">Full Steps</span>
+          </button>
+
+        </div>
+
+        <!-- Dynamic Scaffolding Help Display Window -->
+        <div id="scaffoldDisplayBox" class="p-5 rounded-xl border border-slate-800 bg-slate-950/90 min-h-[170px] flex flex-col justify-between shadow-inner transition-all duration-200">
+          <!-- Injected via JavaScript based on selected scaffold tier -->
+        </div>
+
+        <!-- Spoken Narration & Audio Controls for Help Level (Anti-Echo Protected) -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs text-slate-400 border-t border-slate-800/80">
+          <div class="flex items-center space-x-2">
+            <button id="speakHelpBtn" class="px-3 py-1.5 rounded-lg bg-indigo-950 hover:bg-indigo-900 border border-indigo-800/60 text-indigo-300 font-semibold flex items-center gap-1.5 transition">
+              <svg class="w-4 h-4 text-indigo-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"/></svg>
+              <span>Listen to Lady's Explanation</span>
+            </button>
+            <span class="text-[11px] text-slate-500 italic hidden md:inline">Pronounced naturally without raw LaTeX</span>
+          </div>
+
+          <!-- Reveal Next Hint Shortcut -->
+          <button id="nextHintShortcutBtn" class="text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1 transition">
+            <span>Next Help Tier ➔</span>
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Scratchpad Sliding Modal / Whiteboard Drawer -->
+  <div id="scratchpadModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-5 space-y-3 shadow-2xl flex flex-col max-h-[85vh]">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+          <span class="text-amber-400">✏️</span>
+          Student Scratchpad &amp; Exponent Work
+        </h3>
+        <button id="closeScratchpadBtn" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <p class="text-xs text-slate-400">
+        Jot down your exponent rules, power additions, or prime factorizations here while solving:
+      </p>
+      <textarea 
+        id="scratchpadArea" 
+        rows="10" 
+        placeholder="e.g.,&#10;8 = 2*2*2, 12 = 2*2*3&#10;x^9 / x^4 = x^(9-4) = x^5&#10;y^8 / y^12 = y^(8-12) = y^-4 = 1/y^4..."
+        class="w-full flex-1 bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs sm:text-sm text-slate-200 font-mono focus:outline-none focus:border-indigo-500 resize-none"
+      ></textarea>
+      <div class="flex items-center justify-between pt-2 border-t border-slate-800 text-xs">
+        <button id="clearScratchpadBtn" class="text-rose-400 hover:text-rose-300 font-semibold">Clear Notes</button>
+        <button id="doneScratchpadBtn" class="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg font-semibold">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Application Logic -->
+  <script>
+    // Master Dataset of 10 Filtered Workbook Exercises for Section 1.2
+    const problemData = [
+      {
+        id: 1,
+        category: "zero_neg",
+        source: "Workbook Page 8 • Zero Exponent Rule",
+        topic: "Zero Exponent with Coefficients",
+        questionText: "Evaluate and simplify the expression:",
+        mathHtml: `8 &middot; <span class="italic font-serif">x</span><sup>0</sup> &middot; <span class="italic font-serif">z</span><sup>0</sup>`,
+        acceptedAnswers: ["8", "+8"],
+        hints: {
+          hint1: {
+            title: "💡 Hint 1: Key Concept (Zero Exponent Rule)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                By the <strong>Zero Exponent Rule</strong>, any non-zero base raised to the power of 0 equals 1:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-amber-300 font-mono text-xs">
+                Key Rule: <span class="italic font-serif">a</span><sup>0</sup> = 1 &emsp;(for any base <span class="italic font-serif">a</span> &ne; 0)
+              </div>
+            `,
+            audio: "By the zero exponent rule, any non-zero base raised to the power of 0 equals 1."
+          },
+          hint2: {
+            title: "🔍 Hint 2: Step Setup (Identify the Base for Each Exponent)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Notice which terms are raised to the power 0. Only <span class="italic font-serif">x</span> and <span class="italic font-serif">z</span> have exponents of 0. The coefficient 8 is multiplied out front and is <strong>not</strong> raised to the power 0:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-sky-300 font-mono text-xs text-center">
+                <span class="italic font-serif">x</span><sup>0</sup> = 1 &emsp;|&emsp; <span class="italic font-serif">z</span><sup>0</sup> = 1 &emsp;|&emsp; 8 remains 8
+              </div>
+            `,
+            audio: "Only x and z are raised to the power 0, so each becomes 1. The coefficient 8 is not raised to the 0 power."
+          },
+          hint3: {
+            title: "⚙️ Hint 3: Execution (Substitute Values)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Substitute 1 for each zero power:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-emerald-300 font-serif text-sm text-center">
+                8 &middot; (1) &middot; (1)
+              </div>
+            `,
+            audio: "Substitute 1 for each zero power: 8 times 1 times 1."
+          },
+          hint4: {
+            title: "✏️ Hint 4: Simplification (Final Calculation)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Multiply the numbers together:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-emerald-400 font-mono text-sm text-center font-bold">
+                8 &middot; 1 = 8
+              </div>
+            `,
+            audio: "Multiply the numbers together: 8 times 1 equals 8."
+          },
+          answer: {
+            title: "🎯 Final Answer (Result Only)",
+            content: `
+              <div class="p-4 rounded-xl bg-slate-900/90 border border-emerald-500/40 text-center">
+                <div class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-1">Final Simplified Value</div>
+                <div class="text-4xl md:text-5xl font-black text-emerald-400 font-serif">8</div>
+              </div>
+            `,
+            audio: "The final answer is 8."
+          },
+          solution: {
+            title: "📝 Complete Step-by-Step Solution",
+            content: `
+              <div class="space-y-3 text-xs md:text-sm text-slate-300">
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">1</span>
+                  <div>
+                    <strong class="text-white">Identify the base of each exponent:</strong>
+                    <span>In the expression <span class="font-serif">8 &middot; <span class="italic">x</span><sup>0</sup> &middot; <span class="italic">z</span><sup>0</sup></span>, the exponent 0 applies only to <span class="italic font-serif">x</span> and <span class="italic font-serif">z</span>. The coefficient 8 is a separate factor with an implicit exponent of 1.</span>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">2</span>
+                  <div>
+                    <strong class="text-white">Apply the Zero Exponent Rule:</strong>
+                    <span>Since <span class="italic font-serif">x</span><sup>0</sup> = 1 and <span class="italic font-serif">z</span><sup>0</sup> = 1, replace each variable term with 1:</span>
+                    <div class="mt-1 p-2 rounded bg-slate-900 font-mono text-xs text-sky-300">
+                      <span class="font-serif">8 &middot; (<span class="italic">x</span><sup>0</sup>) &middot; (<span class="italic">z</span><sup>0</sup>) = 8 &middot; (1) &middot; (1)</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">3</span>
+                  <div>
+                    <strong class="text-white">Multiply:</strong>
+                    <div class="mt-1 p-2 rounded bg-slate-900 font-mono text-xs text-emerald-400 font-bold">
+                      8 &middot; 1 &middot; 1 = 8
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `,
+            audio: "Step 1: The exponent 0 applies only to x and z. Step 2: x to the 0 is 1 and z to the 0 is 1, giving 8 times 1 times 1. Step 3: Multiplying gives 8."
+          }
+        }
+      },
+      {
+        id: 2,
+        category: "zero_neg",
+        source: "Workbook Page 8 • Zero Exponent Rule",
+        topic: "Zero Exponent on Grouped Expression",
+        questionText: "Simplify the grouped rational expression:",
+        mathHtml: `(<span class="fraction"><span class="top">3<span class="italic font-serif">a</span><span class="italic font-serif">b</span><sup>5</sup></span><span class="bottom">6<span class="italic font-serif">a</span><sup>3</sup><span class="italic font-serif">b</span><sup>9</sup></span></span>)<sup>0</sup>`,
+        acceptedAnswers: ["1", "+1"],
+        hints: {
+          hint1: {
+            title: "💡 Hint 1: Key Concept (Parentheses Grouping Rule)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Notice the large parentheses grouping the entire fraction. Any non-zero base or expression enclosed in parentheses raised to the power 0 equals 1:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-amber-300 font-mono text-xs">
+                Key Rule: (Expression)<sup>0</sup> = 1 &emsp;(provided the inside &ne; 0)
+              </div>
+            `,
+            audio: "Any non-zero expression enclosed in parentheses raised to the power 0 equals 1."
+          },
+          hint2: {
+            title: "🔍 Hint 2: Step Setup (Check if Inner Simplification is Needed)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Do you need to simplify the inside fraction first? No! Because the outermost exponent is 0, the entire value immediately evaluates to 1 without tedious inner work.
+              </p>
+            `,
+            audio: "Because the outermost exponent is 0, you do not need to simplify inside first. The entire grouped expression evaluates immediately to 1."
+          },
+          hint3: {
+            title: "⚙️ Hint 3: Execution (Evaluate the Power)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Apply the zero exponent to the entire grouped base:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-emerald-300 font-serif text-sm text-center">
+                (<span class="fraction"><span class="top">3<span class="italic">a</span><span class="italic">b</span><sup>5</sup></span><span class="bottom">6<span class="italic">a</span><sup>3</sup><span class="italic">b</span><sup>9</sup></span></span>)<sup>0</sup> = 1
+              </div>
+            `,
+            audio: "Apply the zero exponent to the whole fraction: the whole expression raised to the 0 power equals 1."
+          },
+          hint4: {
+            title: "✏️ Hint 4: Simplification (Final Result)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                No further calculation is required:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-emerald-400 font-mono text-sm text-center font-bold">
+                1
+              </div>
+            `,
+            audio: "The simplified answer is simply 1."
+          },
+          answer: {
+            title: "🎯 Final Answer (Result Only)",
+            content: `
+              <div class="p-4 rounded-xl bg-slate-900/90 border border-emerald-500/40 text-center">
+                <div class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-1">Final Simplified Value</div>
+                <div class="text-4xl md:text-5xl font-black text-emerald-400 font-serif">1</div>
+              </div>
+            `,
+            audio: "The final answer is 1."
+          },
+          solution: {
+            title: "📝 Complete Step-by-Step Solution",
+            content: `
+              <div class="space-y-3 text-xs md:text-sm text-slate-300">
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">1</span>
+                  <div>
+                    <strong class="text-white">Observe the outer exponent:</strong>
+                    <span>The entire rational expression is enclosed within parentheses and raised to the zero power: <span class="font-serif">(...)<sup>0</sup></span>.</span>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">2</span>
+                  <div>
+                    <strong class="text-white">Apply the Zero Exponent Rule:</strong>
+                    <span>For any non-zero expression <span class="italic font-serif">B</span>, <span class="italic font-serif">B</span><sup>0</sup> = <strong class="text-emerald-400 text-base">1</strong>.</span>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">3</span>
+                  <div>
+                    <strong class="text-white">Conclusion:</strong>
+                    <span>You do not need to simplify the inside fraction. The answer is directly 1.</span>
+                  </div>
+                </div>
+              </div>
+            `,
+            audio: "Step 1: Observe that the entire fraction is inside parentheses with an outside exponent of 0. Step 2: Any non-zero expression to the 0 power equals 1. Step 3: Therefore, the answer is 1."
+          }
+        }
+      },
+      {
+        id: 3,
+        category: "product_power",
+        source: "Workbook Page 9 • Product Rule",
+        topic: "Product Rule with Multiple Variables",
+        questionText: "Multiply and simplify the monomials fully:",
+        mathHtml: `(2<span class="italic font-serif">x</span><span class="italic font-serif">y</span><sup>2</sup>)(3<span class="italic font-serif">x</span><span class="italic font-serif">y</span><sup>3</sup>)`,
+        acceptedAnswers: ["6x^2y^5", "6x^2*y^5", "6(x^2)(y^5)", "6x^2 y^5"],
+        hints: {
+          hint1: {
+            title: "💡 Hint 1: Key Concept (Product Rule for Exponents)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                When multiplying terms with the same base, <strong>add their exponents</strong>:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-amber-300 font-mono text-xs">
+                Key Rule: <span class="italic font-serif">a</span><sup><span class="italic">m</span></sup> &middot; <span class="italic font-serif">a</span><sup><span class="italic">n</span></sup> = <span class="italic font-serif">a</span><sup><span class="italic">m</span>+<span class="italic">n</span></sup> &emsp;|&emsp; Multiply numerical coefficients normally!
+              </div>
+            `,
+            audio: "When multiplying terms with the same base, add their exponents: a to the m times a to the n equals a to the m plus n."
+          },
+          hint2: {
+            title: "🔍 Hint 2: Step Setup (Regroup Coefficients and Like Bases)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Rearrange using the commutative property: multiply coefficients together, <span class="italic font-serif">x</span> terms together, and <span class="italic font-serif">y</span> terms together (remember <span class="italic font-serif">x</span> has an implicit exponent of 1):
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-sky-300 font-serif text-sm text-center">
+                (2 &middot; 3) &middot; (<span class="italic">x</span><sup>1</sup> &middot; <span class="italic">x</span><sup>1</sup>) &middot; (<span class="italic">y</span><sup>2</sup> &middot; <span class="italic">y</span><sup>3</sup>)
+              </div>
+            `,
+            audio: "Regroup: multiply coefficients 2 and 3, multiply x to the first times x to the first, and multiply y squared times y cubed."
+          },
+          hint3: {
+            title: "⚙️ Hint 3: Execution (Add Exponents)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Compute the products:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-sky-300 font-mono text-xs space-y-1">
+                <div>Coefficients: 2 &times; 3 = 6</div>
+                <div>For <span class="italic font-serif">x</span>: 1 + 1 = 2 &rarr; <span class="italic font-serif">x</span><sup>2</sup></div>
+                <div>For <span class="italic font-serif">y</span>: 2 + 3 = 5 &rarr; <span class="italic font-serif">y</span><sup>5</sup></div>
+              </div>
+            `,
+            audio: "2 times 3 is 6. For x: 1 plus 1 gives x squared. For y: 2 plus 3 gives y to the fifth."
+          },
+          hint4: {
+            title: "✏️ Hint 4: Simplification (Combine Factors)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Combine all terms into one monomial:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-emerald-400 font-mono text-sm text-center font-bold">
+                6<span class="italic font-serif">x</span><sup>2</sup><span class="italic font-serif">y</span><sup>5</sup>
+              </div>
+            `,
+            audio: "Combine all factors to get 6 x squared y to the fifth."
+          },
+          answer: {
+            title: "🎯 Final Answer (Result Only)",
+            content: `
+              <div class="p-4 rounded-xl bg-slate-900/90 border border-emerald-500/40 text-center">
+                <div class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-1">Final Simplified Expression</div>
+                <div class="text-3xl md:text-4xl font-black text-emerald-400 font-serif">6<span class="italic">x</span><sup>2</sup><span class="italic">y</span><sup>5</sup></div>
+              </div>
+            `,
+            audio: "The final answer is 6 x squared y to the fifth."
+          },
+          solution: {
+            title: "📝 Complete Step-by-Step Solution",
+            content: `
+              <div class="space-y-3 text-xs md:text-sm text-slate-300">
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">1</span>
+                  <div>
+                    <strong class="text-white">Regroup coefficients and like bases:</strong>
+                    <div class="mt-1 p-2 rounded bg-slate-900 font-serif text-xs text-sky-300">
+                      (2 &middot; 3) &middot; (<span class="italic">x</span> &middot; <span class="italic">x</span>) &middot; (<span class="italic">y</span><sup>2</sup> &middot; <span class="italic">y</span><sup>3</sup>)
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">2</span>
+                  <div>
+                    <strong class="text-white">Multiply numerical coefficients:</strong>
+                    <span>2 &middot; 3 = 6</span>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">3</span>
+                  <div>
+                    <strong class="text-white">Add exponents for like bases:</strong>
+                    <div class="mt-1 p-2 rounded bg-slate-900 font-mono text-xs text-sky-300">
+                      <span class="font-serif"><span class="italic">x</span><sup>1</sup> &middot; <span class="italic">x</span><sup>1</sup> = <span class="italic">x</span><sup>1+1</sup> = <span class="italic">x</span><sup>2</sup> &emsp;|&emsp; <span class="italic">y</span><sup>2</sup> &middot; <span class="italic">y</span><sup>3</sup> = <span class="italic">y</span><sup>2+3</sup> = <span class="italic">y</span><sup>5</sup></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">4</span>
+                  <div>
+                    <strong class="text-white">Final simplified form:</strong>
+                    <span class="text-emerald-400 font-bold text-lg font-serif ml-2">6<span class="italic">x</span><sup>2</sup><span class="italic">y</span><sup>5</sup></span>
+                  </div>
+                </div>
+              </div>
+            `,
+            audio: "Step 1: Regroup 2 and 3, x and x, and y squared and y cubed. Step 2: 2 times 3 is 6. Step 3: Add exponents for x and y to get x squared and y to the fifth. Step 4: Combine to get 6 x squared y to the fifth."
+          }
+        }
+      },
+      {
+        id: 4,
+        category: "product_power",
+        source: "Workbook Page 9 • Product Rule",
+        topic: "Product Rule with Negative Sign",
+        questionText: "Multiply and simplify fully:",
+        mathHtml: `(&minus;<span class="italic font-serif">x</span><sup>6</sup><span class="italic font-serif">y</span><sup>2</sup>)(3<span class="italic font-serif">x</span><sup>4</sup><span class="italic font-serif">y</span>)`,
+        acceptedAnswers: ["-3x^10y^3", "-3x^10*y^3", "-3(x^10)(y^3)", "-3x^10 y^3"],
+        hints: {
+          hint1: {
+            title: "💡 Hint 1: Key Concept (Sign and Product Rules)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                The leading negative sign represents a coefficient of &minus;1. A negative times a positive gives a <strong>negative product</strong>:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-amber-300 font-mono text-xs">
+                (&minus;1) &times; (+3) = &minus;3 &emsp;|&emsp; <span class="italic font-serif">a</span><sup><span class="italic">m</span></sup> &middot; <span class="italic font-serif">a</span><sup><span class="italic">n</span></sup> = <span class="italic font-serif">a</span><sup><span class="italic">m</span>+<span class="italic">n</span></sup>
+              </div>
+            `,
+            audio: "The leading negative sign is negative 1. Multiply negative 1 by 3 to get negative 3, and add exponents for matching bases."
+          },
+          hint2: {
+            title: "🔍 Hint 2: Step Setup (Group by Like Bases)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Group coefficients and variables (remember the last <span class="italic font-serif">y</span> has an exponent of 1):
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-sky-300 font-serif text-sm text-center">
+                (&minus;1 &middot; 3) &middot; (<span class="italic">x</span><sup>6</sup> &middot; <span class="italic">x</span><sup>4</sup>) &middot; (<span class="italic">y</span><sup>2</sup> &middot; <span class="italic">y</span><sup>1</sup>)
+              </div>
+            `,
+            audio: "Group: negative 1 times 3, x to the sixth times x to the fourth, and y squared times y to the first."
+          },
+          hint3: {
+            title: "⚙️ Hint 3: Execution (Add Exponents for x and y)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Add exponents for each base:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-sky-300 font-mono text-xs space-y-1">
+                <div>Coefficient: &minus;1 &times; 3 = &minus;3</div>
+                <div>For <span class="italic font-serif">x</span>: 6 + 4 = 10 &rarr; <span class="italic font-serif">x</span><sup>10</sup></div>
+                <div>For <span class="italic font-serif">y</span>: 2 + 1 = 3 &rarr; <span class="italic font-serif">y</span><sup>3</sup></div>
+              </div>
+            `,
+            audio: "Negative 1 times 3 is negative 3. For x: 6 plus 4 gives x to the tenth. For y: 2 plus 1 gives y cubed."
+          },
+          hint4: {
+            title: "✏️ Hint 4: Simplification (Write Single Monomial)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Combine factors into the final monomial:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-emerald-400 font-mono text-sm text-center font-bold">
+                &minus;3<span class="italic font-serif">x</span><sup>10</sup><span class="italic font-serif">y</span><sup>3</sup>
+              </div>
+            `,
+            audio: "Combine all factors to get negative 3 x to the tenth y cubed."
+          },
+          answer: {
+            title: "🎯 Final Answer (Result Only)",
+            content: `
+              <div class="p-4 rounded-xl bg-slate-900/90 border border-emerald-500/40 text-center">
+                <div class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-1">Final Simplified Expression</div>
+                <div class="text-3xl md:text-4xl font-black text-emerald-400 font-serif">&minus;3<span class="italic">x</span><sup>10</sup><span class="italic">y</span><sup>3</sup></div>
+              </div>
+            `,
+            audio: "The final answer is negative 3 x to the tenth y cubed."
+          },
+          solution: {
+            title: "📝 Complete Step-by-Step Solution",
+            content: `
+              <div class="space-y-3 text-xs md:text-sm text-slate-300">
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">1</span>
+                  <div>
+                    <strong class="text-white">Make implicit coefficients and exponents explicit:</strong>
+                    <span>(&minus;1 &middot; <span class="italic font-serif">x</span><sup>6</sup><span class="italic font-serif">y</span><sup>2</sup>)(3 &middot; <span class="italic font-serif">x</span><sup>4</sup><span class="italic font-serif">y</span><sup>1</sup>)</span>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">2</span>
+                  <div>
+                    <strong class="text-white">Multiply numerical coefficients:</strong>
+                    <span>&minus;1 &times; 3 = &minus;3</span>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">3</span>
+                  <div>
+                    <strong class="text-white">Apply the Product Rule for exponents:</strong>
+                    <div class="mt-1 p-2 rounded bg-slate-900 font-mono text-xs text-sky-300">
+                      <span class="font-serif"><span class="italic">x</span><sup>6</sup> &middot; <span class="italic">x</span><sup>4</sup> = <span class="italic">x</span><sup>6+4</sup> = <span class="italic">x</span><sup>10</sup> &emsp;|&emsp; <span class="italic">y</span><sup>2</sup> &middot; <span class="italic">y</span><sup>1</sup> = <span class="italic">y</span><sup>2+1</sup> = <span class="italic">y</span><sup>3</sup></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">4</span>
+                  <div>
+                    <strong class="text-white">Final simplified form:</strong>
+                    <span class="text-emerald-400 font-bold text-lg font-serif ml-2">&minus;3<span class="italic">x</span><sup>10</sup><span class="italic">y</span><sup>3</sup></span>
+                  </div>
+                </div>
+              </div>
+            `,
+            audio: "Step 1: Write explicit negative 1 and y to the first. Step 2: Negative 1 times 3 is negative 3. Step 3: Add exponents 6 plus 4 for x, and 2 plus 1 for y. Step 4: The result is negative 3 x to the tenth y cubed."
+          }
+        }
+      },
+      {
+        id: 5,
+        category: "product_power",
+        source: "Workbook Page 9 • Quotient Rule",
+        topic: "Quotient Rule for Exponents",
+        questionText: "Simplify the quotient of powers:",
+        mathHtml: `<span class="fraction"><span class="top"><span class="italic font-serif">r</span><sup>10</sup></span><span class="bottom"><span class="italic font-serif">r</span><sup>2</sup></span></span>`,
+        acceptedAnswers: ["r^8", "+r^8"],
+        hints: {
+          hint1: {
+            title: "💡 Hint 1: Key Concept (Quotient Rule of Exponents)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                When dividing terms with the same base, <strong>subtract the denominator's exponent from the numerator's exponent</strong>:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-amber-300 font-mono text-xs">
+                Key Rule: <span class="italic font-serif">a</span><sup><span class="italic">m</span></sup> / <span class="italic font-serif">a</span><sup><span class="italic">n</span></sup> = <span class="italic font-serif">a</span><sup><span class="italic">m</span>&minus;<span class="italic">n</span></sup>
+              </div>
+            `,
+            audio: "When dividing like bases, subtract the bottom exponent from the top exponent: a to the m over a to the n equals a to the m minus n."
+          },
+          hint2: {
+            title: "🔍 Hint 2: Step Setup (Set Up Subtraction)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Identify the exponents: top exponent is 10, bottom exponent is 2:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-sky-300 font-serif text-sm text-center">
+                <span class="italic">r</span><sup>10 &minus; 2</sup>
+              </div>
+            `,
+            audio: "Subtract exponents: 10 minus 2."
+          },
+          hint3: {
+            title: "⚙️ Hint 3: Execution (Compute Difference)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Compute the difference: 10 &minus; 2 = 8:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-emerald-300 font-serif text-sm text-center">
+                Exponent is 8
+              </div>
+            `,
+            audio: "10 minus 2 equals 8."
+          },
+          hint4: {
+            title: "✏️ Hint 4: Simplification (Write Result)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Write the base <span class="italic font-serif">r</span> with exponent 8:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-emerald-400 font-mono text-sm text-center font-bold">
+                <span class="italic font-serif">r</span><sup>8</sup>
+              </div>
+            `,
+            audio: "The simplified expression is r to the eighth."
+          },
+          answer: {
+            title: "🎯 Final Answer (Result Only)",
+            content: `
+              <div class="p-4 rounded-xl bg-slate-900/90 border border-emerald-500/40 text-center">
+                <div class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-1">Final Simplified Expression</div>
+                <div class="text-4xl md:text-5xl font-black text-emerald-400 font-serif"><span class="italic">r</span><sup>8</sup></div>
+              </div>
+            `,
+            audio: "The final answer is r to the eighth."
+          },
+          solution: {
+            title: "📝 Complete Step-by-Step Solution",
+            content: `
+              <div class="space-y-3 text-xs md:text-sm text-slate-300">
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">1</span>
+                  <div>
+                    <strong class="text-white">Apply the Quotient Rule:</strong>
+                    <span>Both numerator and denominator share the same base <span class="italic font-serif">r</span>. Subtract the denominator exponent (2) from the numerator exponent (10).</span>
+                    <div class="mt-1 p-2 rounded bg-slate-900 font-serif text-xs text-sky-300">
+                      <span class="fraction"><span class="top"><span class="italic">r</span><sup>10</sup></span><span class="bottom"><span class="italic">r</span><sup>2</sup></span></span> = <span class="italic">r</span><sup>10 &minus; 2</sup>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">2</span>
+                  <div>
+                    <strong class="text-white">Calculate:</strong>
+                    <span class="text-emerald-400 font-bold text-xl font-serif ml-2"><span class="italic">r</span><sup>8</sup></span>
+                  </div>
+                </div>
+              </div>
+            `,
+            audio: "Step 1: Apply the quotient rule by subtracting 2 from 10: r to the 10 minus 2. Step 2: The result is r to the eighth."
+          }
+        }
+      },
+      {
+        id: 6,
+        category: "zero_neg",
+        source: "Workbook Page 10 • Negative Exponent Rule",
+        topic: "Negative Exponent with Coefficient",
+        questionText: "Rewrite with only positive exponents:",
+        mathHtml: `12<span class="italic font-serif">x</span><sup>&minus;4</sup>`,
+        acceptedAnswers: ["12/x^4", "12/(x^4)", "12/x^(4)"],
+        hints: {
+          hint1: {
+            title: "💡 Hint 1: Key Concept (Negative Exponent Rule)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                A negative exponent indicates a reciprocal:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-amber-300 font-mono text-xs">
+                Key Rule: <span class="italic font-serif">a</span><sup>&minus;<span class="italic">n</span></sup> = <span class="fraction"><span class="top">1</span><span class="bottom"><span class="italic font-serif">a</span><sup><span class="italic">n</span></sup></span></span>
+              </div>
+            `,
+            audio: "A negative exponent indicates a reciprocal: a to the negative n equals 1 over a to the n."
+          },
+          hint2: {
+            title: "🔍 Hint 2: Step Setup (Examine Base of Exponent)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Crucial distinction: only <span class="italic font-serif">x</span> has the exponent &minus;4. The number 12 has an exponent of positive 1 and stays in the numerator:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-sky-300 font-serif text-sm text-center">
+                12 &middot; <span class="italic">x</span><sup>&minus;4</sup> = 12 &middot; <span class="fraction"><span class="top">1</span><span class="bottom"><span class="italic">x</span><sup>4</sup></span></span>
+              </div>
+            `,
+            audio: "Only x has the negative exponent, so only x moves to the denominator. The 12 stays in the numerator."
+          },
+          hint3: {
+            title: "⚙️ Hint 3: Execution (Multiply Whole Number by Fraction)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Multiply 12 by <span class="fraction"><span class="top">1</span><span class="bottom"><span class="italic font-serif">x</span><sup>4</sup></span></span>:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-sky-300 font-serif text-sm text-center">
+                <span class="fraction"><span class="top">12 &middot; 1</span><span class="bottom"><span class="italic">x</span><sup>4</sup></span></span>
+              </div>
+            `,
+            audio: "Multiply 12 times 1 in the numerator over x to the fourth."
+          },
+          hint4: {
+            title: "✏️ Hint 4: Simplification (Write Single Fraction)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Write as a single rational expression:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-emerald-400 font-serif text-base text-center font-bold">
+                <span class="fraction"><span class="top">12</span><span class="bottom"><span class="italic">x</span><sup>4</sup></span></span>
+              </div>
+            `,
+            audio: "The simplified fraction is 12 over x to the fourth."
+          },
+          answer: {
+            title: "🎯 Final Answer (Result Only)",
+            content: `
+              <div class="p-4 rounded-xl bg-slate-900/90 border border-emerald-500/40 text-center">
+                <div class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-1">Final Simplified Expression</div>
+                <div class="text-3xl md:text-4xl font-black text-emerald-400 font-serif">
+                  <span class="fraction"><span class="top">12</span><span class="bottom"><span class="italic">x</span><sup>4</sup></span></span>
+                </div>
+              </div>
+            `,
+            audio: "The final answer is 12 over x to the fourth."
+          },
+          solution: {
+            title: "📝 Complete Step-by-Step Solution",
+            content: `
+              <div class="space-y-3 text-xs md:text-sm text-slate-300">
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">1</span>
+                  <div>
+                    <strong class="text-white">Identify the factor affected by the negative power:</strong>
+                    <span>In <span class="font-serif">12<span class="italic">x</span><sup>&minus;4</sup></span>, the power applies exclusively to <span class="italic font-serif">x</span>. The coefficient 12 has an exponent of 1.</span>
+                    <div class="mt-1 p-2 rounded bg-slate-900 font-serif text-xs text-sky-300">
+                      <span>12<span class="italic">x</span><sup>&minus;4</sup> = 12 &middot; (<span class="italic">x</span><sup>&minus;4</sup>)</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">2</span>
+                  <div>
+                    <strong class="text-white">Apply the Negative Exponent Rule:</strong>
+                    <div class="mt-1 p-2 rounded bg-slate-900 font-mono text-xs text-sky-300">
+                      <span class="font-serif"><span class="italic">x</span><sup>&minus;4</sup> = <span class="fraction"><span class="top">1</span><span class="bottom"><span class="italic">x</span><sup>4</sup></span></span></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">3</span>
+                  <div>
+                    <strong class="text-white">Multiply and simplify:</strong>
+                    <span class="text-emerald-400 font-bold text-lg font-serif ml-2"><span class="fraction"><span class="top">12</span><span class="bottom"><span class="italic">x</span><sup>4</sup></span></span></span>
+                  </div>
+                </div>
+              </div>
+            `,
+            audio: "Step 1: The negative exponent applies only to x. Step 2: x to the negative 4 becomes 1 over x to the fourth. Step 3: Multiply 12 by 1 over x to the fourth to get 12 over x to the fourth."
+          }
+        }
+      },
+      {
+        id: 7,
+        category: "zero_neg",
+        source: "Workbook Page 10 • Negative Exponents on Fractions",
+        topic: "Fraction Raised to a Negative Power",
+        questionText: "Evaluate and simplify the fraction power:",
+        mathHtml: `(<span class="fraction"><span class="top">5</span><span class="bottom">8</span></span>)<sup>&minus;2</sup>`,
+        acceptedAnswers: ["64/25", "2 14/25", "2.56"],
+        hints: {
+          hint1: {
+            title: "💡 Hint 1: Key Concept (Fraction Reciprocal Rule)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                When a fraction is raised to a negative power, <strong>invert the fraction</strong> and make the exponent positive:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-amber-300 font-mono text-xs">
+                Key Rule: (<span class="fraction"><span class="top"><span class="italic font-serif">a</span></span><span class="bottom"><span class="italic font-serif">b</span></span></span>)<sup>&minus;<span class="italic font-serif">n</span></sup> = (<span class="fraction"><span class="top"><span class="italic font-serif">b</span></span><span class="bottom"><span class="italic font-serif">a</span></span></span>)<sup><span class="italic font-serif">n</span></sup>
+              </div>
+            `,
+            audio: "When a fraction is raised to a negative exponent, flip the fraction to make the exponent positive: a over b to the negative n equals b over a to the positive n."
+          },
+          hint2: {
+            title: "🔍 Hint 2: Step Setup (Flip the Fraction)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Invert <span class="fraction"><span class="top">5</span><span class="bottom">8</span></span> to <span class="fraction"><span class="top">8</span><span class="bottom">5</span></span> and change the exponent from &minus;2 to +2:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-sky-300 font-serif text-sm text-center">
+                (<span class="fraction"><span class="top">8</span><span class="bottom">5</span></span>)<sup>2</sup>
+              </div>
+            `,
+            audio: "Flip the fraction: 5 over 8 to the negative 2 becomes 8 over 5 squared."
+          },
+          hint3: {
+            title: "⚙️ Hint 3: Execution (Square Numerator and Denominator)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Distribute the exponent 2 to both 8 and 5:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-sky-300 font-serif text-sm text-center">
+                <span class="fraction"><span class="top">8<sup>2</sup></span><span class="bottom">5<sup>2</sup></span></span>
+              </div>
+            `,
+            audio: "Square both numbers: 8 squared in the numerator over 5 squared in the denominator."
+          },
+          hint4: {
+            title: "✏️ Hint 4: Simplification (Calculate Squares)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Compute 8<sup>2</sup> and 5<sup>2</sup>:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-emerald-400 font-serif text-base text-center font-bold">
+                <span class="fraction"><span class="top">64</span><span class="bottom">25</span></span>
+              </div>
+            `,
+            audio: "8 squared is 64 and 5 squared is 25, giving 64 over 25."
+          },
+          answer: {
+            title: "🎯 Final Answer (Result Only)",
+            content: `
+              <div class="p-4 rounded-xl bg-slate-900/90 border border-emerald-500/40 text-center">
+                <div class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-1">Final Simplified Fraction</div>
+                <div class="text-3xl md:text-4xl font-black text-emerald-400 font-serif">
+                  <span class="fraction"><span class="top">64</span><span class="bottom">25</span></span>
+                </div>
+              </div>
+            `,
+            audio: "The final answer is 64 over 25."
+          },
+          solution: {
+            title: "📝 Complete Step-by-Step Solution",
+            content: `
+              <div class="space-y-3 text-xs md:text-sm text-slate-300">
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">1</span>
+                  <div>
+                    <strong class="text-white">Invert fraction to eliminate negative power:</strong>
+                    <div class="mt-1 p-2 rounded bg-slate-900 font-serif text-xs text-sky-300">
+                      (<span class="fraction"><span class="top">5</span><span class="bottom">8</span></span>)<sup>&minus;2</sup> = (<span class="fraction"><span class="top">8</span><span class="bottom">5</span></span>)<sup>2</sup>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">2</span>
+                  <div>
+                    <strong class="text-white">Apply power to numerator and denominator:</strong>
+                    <div class="mt-1 p-2 rounded bg-slate-900 font-serif text-xs text-sky-300">
+                      <span class="fraction"><span class="top">8<sup>2</sup></span><span class="bottom">5<sup>2</sup></span></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">3</span>
+                  <div>
+                    <strong class="text-white">Calculate squares:</strong>
+                    <span>8<sup>2</sup> = 64 &emsp;|&emsp; 5<sup>2</sup> = 25</span>
+                    <div class="mt-1">
+                      <span class="text-emerald-400 font-bold text-lg font-serif"><span class="fraction"><span class="top">64</span><span class="bottom">25</span></span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `,
+            audio: "Step 1: Flip 5 over 8 to 8 over 5 squared. Step 2: Distribute the square to get 8 squared over 5 squared. Step 3: Compute the squares to arrive at 64 over 25."
+          }
+        }
+      },
+      {
+        id: 8,
+        category: "multistep",
+        source: "Workbook Page 10 • Combined Monomial Quotient",
+        topic: "Multi-Variable Quotient with Prime Factorization",
+        questionText: "Simplify fully and write with positive exponents:",
+        mathHtml: `<span class="fraction"><span class="top">8<span class="italic font-serif">x</span><sup>9</sup><span class="italic font-serif">y</span><sup>8</sup><span class="italic font-serif">z</span><sup>5</sup></span><span class="bottom">12<span class="italic font-serif">x</span><sup>4</sup><span class="italic font-serif">y</span><sup>12</sup><span class="italic font-serif">z</span><sup>0</sup></span></span>`,
+        acceptedAnswers: ["(2x^5z^5)/(3y^4)", "2x^5z^5/(3y^4)", "(2x^5*z^5)/(3*y^4)", "2x^5 z^5 / (3y^4)"],
+        hints: {
+          hint1: {
+            title: "💡 Hint 1: Key Concept (Quotient & Prime Factorization Method)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Break this problem into four separate parts: the numerical fraction (using <strong>Prime Factorization</strong>), and each variable base (<span class="italic font-serif">x</span>, <span class="italic font-serif">y</span>, <span class="italic font-serif">z</span>) using exponent rules:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-amber-300 font-mono text-xs">
+                Prime Factorization for 8/12 &emsp;|&emsp; <span class="italic font-serif">a</span><sup><span class="italic">m</span></sup> / <span class="italic font-serif">a</span><sup><span class="italic">n</span></sup> = <span class="italic font-serif">a</span><sup><span class="italic">m</span>&minus;<span class="italic">n</span></sup> &emsp;|&emsp; <span class="italic font-serif">a</span><sup>0</sup> = 1
+              </div>
+            `,
+            audio: "Break the problem into parts: reduce 8 over 12 using prime factorization, and use exponent rules for x, y, and z."
+          },
+          hint2: {
+            title: "🔍 Hint 2: Step Setup (Prime Factorization of Coefficients)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Express 8 and 12 as products of their prime factors and cancel common factors:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-sky-300 font-serif text-xs text-center space-y-1">
+                <div>8 = 2 &middot; 2 &middot; 2 &emsp;|&emsp; 12 = 2 &middot; 2 &middot; 3</div>
+                <div><span class="fraction"><span class="top">2 &middot; 2 &middot; 2</span><span class="bottom">2 &middot; 2 &middot; 3</span></span> &rarr; Cancel two pairs of 2s &rarr; <span class="fraction font-bold text-emerald-400"><span class="top">2</span><span class="bottom">3</span></span></div>
+              </div>
+            `,
+            audio: "Prime factorize 8 into 2 times 2 times 2, and 12 into 2 times 2 times 3. Canceling two pairs of twos simplifies 8 over 12 to 2 over 3."
+          },
+          hint3: {
+            title: "⚙️ Hint 3: Execution (Subtract Exponents for Variables)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Apply exponent subtraction for each variable:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-sky-300 font-mono text-xs space-y-1">
+                <div>For <span class="italic font-serif">x</span>: 9 &minus; 4 = 5 &rarr; <span class="italic font-serif">x</span><sup>5</sup> (numerator)</div>
+                <div>For <span class="italic font-serif">y</span>: 8 &minus; 12 = &minus;4 &rarr; <span class="fraction"><span class="top">1</span><span class="bottom"><span class="italic font-serif">y</span><sup>4</sup></span></span> (<span class="italic font-serif">y</span><sup>4</sup> in denominator)</div>
+                <div>For <span class="italic font-serif">z</span>: <span class="italic font-serif">z</span><sup>0</sup> = 1 &rarr; <span class="fraction"><span class="top"><span class="italic font-serif">z</span><sup>5</sup></span><span class="bottom">1</span></span> = <span class="italic font-serif">z</span><sup>5</sup> (numerator)</div>
+              </div>
+            `,
+            audio: "For x: 9 minus 4 gives x to the fifth in the numerator. For y: 8 minus 12 gives y to the fourth in the denominator. For z: z to the 0 is 1, leaving z to the fifth in the numerator."
+          },
+          hint4: {
+            title: "✏️ Hint 4: Simplification (Assemble Simplified Fraction)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Assemble the numerator (2, <span class="italic font-serif">x</span><sup>5</sup>, <span class="italic font-serif">z</span><sup>5</sup>) and denominator (3, <span class="italic font-serif">y</span><sup>4</sup>):
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-emerald-400 font-serif text-base text-center font-bold">
+                <span class="fraction"><span class="top">2<span class="italic">x</span><sup>5</sup><span class="italic">z</span><sup>5</sup></span><span class="bottom">3<span class="italic">y</span><sup>4</sup></span></span>
+              </div>
+            `,
+            audio: "Combine all factors to get 2 x to the fifth z to the fifth, over 3 y to the fourth."
+          },
+          answer: {
+            title: "🎯 Final Answer (Result Only)",
+            content: `
+              <div class="p-4 rounded-xl bg-slate-900/90 border border-emerald-500/40 text-center">
+                <div class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-1">Final Simplified Expression</div>
+                <div class="text-2xl md:text-3xl font-black text-emerald-400 font-serif">
+                  <span class="fraction"><span class="top">2<span class="italic">x</span><sup>5</sup><span class="italic">z</span><sup>5</sup></span><span class="bottom">3<span class="italic">y</span><sup>4</sup></span></span>
+                </div>
+              </div>
+            `,
+            audio: "The final answer is 2 x to the fifth z to the fifth, over 3 y to the fourth."
+          },
+          solution: {
+            title: "📝 Complete Step-by-Step Solution",
+            content: `
+              <div class="space-y-3 text-xs md:text-sm text-slate-300">
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">1</span>
+                  <div>
+                    <strong class="text-white">Reduce coefficients via Prime Factorization:</strong>
+                    <div class="mt-1 p-2 rounded bg-slate-900 font-serif text-xs text-sky-300 space-y-1">
+                      <div>8 = 2<sup>3</sup> = 2 &middot; 2 &middot; 2</div>
+                      <div>12 = 2<sup>2</sup> &middot; 3 = 2 &middot; 2 &middot; 3</div>
+                      <div><span class="fraction"><span class="top">8</span><span class="bottom">12</span></span> = <span class="fraction"><span class="top">2 &middot; 2 &middot; 2</span><span class="bottom">2 &middot; 2 &middot; 3</span></span> = <span class="fraction font-bold text-emerald-400"><span class="top">2</span><span class="bottom">3</span></span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">2</span>
+                  <div>
+                    <strong class="text-white">Simplify variables using exponent laws:</strong>
+                    <div class="mt-1 p-2 rounded bg-slate-900 font-mono text-xs text-sky-300 space-y-1">
+                      <div><span class="italic font-serif">x</span>: <span class="italic font-serif">x</span><sup>9&minus;4</sup> = <span class="italic font-serif">x</span><sup>5</sup></div>
+                      <div><span class="italic font-serif">y</span>: <span class="italic font-serif">y</span><sup>8&minus;12</sup> = <span class="italic font-serif">y</span><sup>&minus;4</sup> = <span class="fraction"><span class="top">1</span><span class="bottom"><span class="italic font-serif">y</span><sup>4</sup></span></span></div>
+                      <div><span class="italic font-serif">z</span>: <span class="italic font-serif">z</span><sup>0</sup> = 1 &rarr; <span class="italic font-serif">z</span><sup>5</sup> / 1 = <span class="italic font-serif">z</span><sup>5</sup></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">3</span>
+                  <div>
+                    <strong class="text-white">Assemble all terms:</strong>
+                    <span class="text-emerald-400 font-bold text-lg font-serif ml-2"><span class="fraction"><span class="top">2<span class="italic">x</span><sup>5</sup><span class="italic">z</span><sup>5</sup></span><span class="bottom">3<span class="italic">y</span><sup>4</sup></span></span></span>
+                  </div>
+                </div>
+              </div>
+            `,
+            audio: "Step 1: Reduce 8 over 12 by prime factorization to get 2 over 3. Step 2: For x, 9 minus 4 gives x to the fifth. For y, 8 minus 12 gives y to the negative 4, which places y to the fourth in the denominator. For z, z to the 0 is 1. Step 3: Combine all terms to get 2 x to the fifth z to the fifth over 3 y to the fourth."
+          }
+        }
+      },
+      {
+        id: 9,
+        category: "product_power",
+        source: "Workbook Page 11 • Power of a Product Rule",
+        topic: "Power of a Product with Negative Coefficient",
+        questionText: "Simplify the power of a monomial:",
+        mathHtml: `(&minus;2<span class="italic font-serif">x</span><sup>3</sup><span class="italic font-serif">y</span><sup>7</sup>)<sup>3</sup>`,
+        acceptedAnswers: ["-8x^9y^21", "-8x^9*y^21", "-8(x^9)(y^21)", "-8x^9 y^21"],
+        hints: {
+          hint1: {
+            title: "💡 Hint 1: Key Concept (Power of a Product Rule)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                When an expression inside parentheses is raised to an outside exponent, <strong>distribute the exponent to every factor</strong>:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-amber-300 font-mono text-xs">
+                Key Rule: (<span class="italic font-serif">a</span><span class="italic font-serif">b</span>)<sup><span class="italic font-serif">n</span></sup> = <span class="italic font-serif">a</span><sup><span class="italic font-serif">n</span></sup> &middot; <span class="italic font-serif">b</span><sup><span class="italic font-serif">n</span></sup> &emsp;|&emsp; (<span class="italic font-serif">a</span><sup><span class="italic font-serif">m</span></sup>)<sup><span class="italic font-serif">n</span></sup> = <span class="italic font-serif">a</span><sup><span class="italic font-serif">m</span>&middot;<span class="italic font-serif">n</span></sup>
+              </div>
+            `,
+            audio: "Distribute the outside exponent to every factor inside: (ab) to the n equals a to the n times b to the n, and multiply powers."
+          },
+          hint2: {
+            title: "🔍 Hint 2: Step Setup (Distribute Exponent 3 to All 3 Factors)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Apply exponent 3 to the coefficient (&minus;2), to <span class="italic font-serif">x</span><sup>3</sup>, and to <span class="italic font-serif">y</span><sup>7</sup>:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-sky-300 font-serif text-sm text-center">
+                (&minus;2)<sup>3</sup> &middot; (<span class="italic">x</span><sup>3</sup>)<sup>3</sup> &middot; (<span class="italic">y</span><sup>7</sup>)<sup>3</sup>
+              </div>
+            `,
+            audio: "Distribute: negative 2 cubed, times x cubed cubed, times y to the seventh cubed."
+          },
+          hint3: {
+            title: "⚙️ Hint 3: Execution (Evaluate Coefficient and Multiply Exponents)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Compute each part:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-sky-300 font-mono text-xs space-y-1">
+                <div>Coefficient: (&minus;2)<sup>3</sup> = (&minus;2) &times; (&minus;2) &times; (&minus;2) = &minus;8</div>
+                <div>For <span class="italic font-serif">x</span>: 3 &times; 3 = 9 &rarr; <span class="italic font-serif">x</span><sup>9</sup></div>
+                <div>For <span class="italic font-serif">y</span>: 7 &times; 3 = 21 &rarr; <span class="italic font-serif">y</span><sup>21</sup></div>
+              </div>
+            `,
+            audio: "Negative 2 cubed is negative 8. For x: 3 times 3 gives x to the ninth. For y: 7 times 3 gives y to the twenty-first."
+          },
+          hint4: {
+            title: "✏️ Hint 4: Simplification (Write Final Product)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Combine factors into the final monomial:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-emerald-400 font-mono text-sm text-center font-bold">
+                &minus;8<span class="italic font-serif">x</span><sup>9</sup><span class="italic font-serif">y</span><sup>21</sup>
+              </div>
+            `,
+            audio: "Combine all factors to get negative 8 x to the ninth y to the twenty-first."
+          },
+          answer: {
+            title: "🎯 Final Answer (Result Only)",
+            content: `
+              <div class="p-4 rounded-xl bg-slate-900/90 border border-emerald-500/40 text-center">
+                <div class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-1">Final Simplified Expression</div>
+                <div class="text-3xl md:text-4xl font-black text-emerald-400 font-serif">&minus;8<span class="italic">x</span><sup>9</sup><span class="italic">y</span><sup>21</sup></div>
+              </div>
+            `,
+            audio: "The final answer is negative 8 x to the ninth y to the twenty-first."
+          },
+          solution: {
+            title: "📝 Complete Step-by-Step Solution",
+            content: `
+              <div class="space-y-3 text-xs md:text-sm text-slate-300">
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">1</span>
+                  <div>
+                    <strong class="text-white">Distribute outer exponent to every factor inside:</strong>
+                    <div class="mt-1 p-2 rounded bg-slate-900 font-serif text-xs text-sky-300">
+                      (&minus;2<span class="italic">x</span><sup>3</sup><span class="italic">y</span><sup>7</sup>)<sup>3</sup> = (&minus;2)<sup>3</sup> &middot; (<span class="italic">x</span><sup>3</sup>)<sup>3</sup> &middot; (<span class="italic">y</span><sup>7</sup>)<sup>3</sup>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">2</span>
+                  <div>
+                    <strong class="text-white">Compute the coefficient and multiply powers:</strong>
+                    <div class="mt-1 p-2 rounded bg-slate-900 font-mono text-xs text-sky-300">
+                      <span class="font-serif">(&minus;2)<sup>3</sup> = &minus;8 &emsp;|&emsp; <span class="italic">x</span><sup>3 &middot; 3</sup> = <span class="italic">x</span><sup>9</sup> &emsp;|&emsp; <span class="italic">y</span><sup>7 &middot; 3</sup> = <span class="italic">y</span><sup>21</sup></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">3</span>
+                  <div>
+                    <strong class="text-white">Combine factors:</strong>
+                    <span class="text-emerald-400 font-bold text-lg font-serif ml-2">&minus;8<span class="italic">x</span><sup>9</sup><span class="italic">y</span><sup>21</sup></span>
+                  </div>
+                </div>
+              </div>
+            `,
+            audio: "Step 1: Distribute exponent 3 to negative 2, x cubed, and y to the seventh. Step 2: Negative 2 cubed is negative 8, x cubed to the third is x to the ninth, and y to the seventh to the third is y to the twenty-first. Step 3: Combine to get negative 8 x to the ninth y to the twenty-first."
+          }
+        }
+      },
+      {
+        id: 10,
+        category: "multistep",
+        source: "Workbook Page 11 • Combined Operations",
+        topic: "Multi-Step: Product, Power & Quotient Rules",
+        questionText: "Simplify completely and write with positive exponents:",
+        mathHtml: `<span class="fraction"><span class="top"><span class="italic font-serif">w</span><sup>3</sup> &middot; <span class="italic font-serif">w</span><sup>9</sup></span><span class="bottom">(<span class="italic font-serif">w</span><sup>5</sup>)<sup>4</sup></span></span>`,
+        acceptedAnswers: ["1/w^8", "1/(w^8)", "1/w^(8)", "w^-8"],
+        hints: {
+          hint1: {
+            title: "💡 Hint 1: Key Concept (Order of Exponent Operations)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Follow the order of operations:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-amber-300 font-mono text-xs">
+                1. Product rule in numerator (add exponents) &bull; 2. Power rule in denominator (multiply exponents) &bull; 3. Quotient rule
+              </div>
+            `,
+            audio: "First use the product rule in the numerator by adding exponents. Second, use the power rule in the denominator by multiplying exponents. Finally, subtract exponents."
+          },
+          hint2: {
+            title: "🔍 Hint 2: Step Setup (Simplify Top and Bottom Separately)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Top: <span class="italic font-serif">w</span><sup>3</sup> &middot; <span class="italic font-serif">w</span><sup>9</sup> = <span class="italic font-serif">w</span><sup>3+9</sup> = <span class="italic font-serif">w</span><sup>12</sup><br>
+                Bottom: (<span class="italic font-serif">w</span><sup>5</sup>)<sup>4</sup> = <span class="italic font-serif">w</span><sup>5 &middot; 4</sup> = <span class="italic font-serif">w</span><sup>20</sup>:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-sky-300 font-serif text-sm text-center">
+                <span class="fraction"><span class="top"><span class="italic">w</span><sup>12</sup></span><span class="bottom"><span class="italic">w</span><sup>20</sup></span></span>
+              </div>
+            `,
+            audio: "Numerator: 3 plus 9 is 12, giving w to the twelfth. Denominator: 5 times 4 is 20, giving w to the twentieth."
+          },
+          hint3: {
+            title: "⚙️ Hint 3: Execution (Subtract Exponents)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Apply the Quotient Rule by subtracting: 12 &minus; 20 = &minus;8:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-sky-300 font-serif text-sm text-center">
+                <span class="italic">w</span><sup>12 &minus; 20</sup> = <span class="italic">w</span><sup>&minus;8</sup>
+              </div>
+            `,
+            audio: "Subtract exponents: 12 minus 20 gives w to the negative 8."
+          },
+          hint4: {
+            title: "✏️ Hint 4: Simplification (Write with Positive Exponent)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Convert the negative exponent to a positive exponent in the denominator:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-emerald-400 font-serif text-base text-center font-bold">
+                <span class="fraction"><span class="top">1</span><span class="bottom"><span class="italic">w</span><sup>8</sup></span></span>
+              </div>
+            `,
+            audio: "Convert w to the negative 8 to 1 over w to the eighth."
+          },
+          answer: {
+            title: "🎯 Final Answer (Result Only)",
+            content: `
+              <div class="p-4 rounded-xl bg-slate-900/90 border border-emerald-500/40 text-center">
+                <div class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-1">Final Simplified Expression</div>
+                <div class="text-3xl md:text-4xl font-black text-emerald-400 font-serif">
+                  <span class="fraction"><span class="top">1</span><span class="bottom"><span class="italic">w</span><sup>8</sup></span></span>
+                </div>
+              </div>
+            `,
+            audio: "The final answer is 1 over w to the eighth."
+          },
+          solution: {
+            title: "📝 Complete Step-by-Step Solution",
+            content: `
+              <div class="space-y-3 text-xs md:text-sm text-slate-300">
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">1</span>
+                  <div>
+                    <strong class="text-white">Simplify the numerator using the Product Rule:</strong>
+                    <div class="mt-1 p-2 rounded bg-slate-900 font-serif text-xs text-sky-300">
+                      <span class="italic">w</span><sup>3</sup> &middot; <span class="italic">w</span><sup>9</sup> = <span class="italic">w</span><sup>3+9</sup> = <span class="italic">w</span><sup>12</sup>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">2</span>
+                  <div>
+                    <strong class="text-white">Simplify the denominator using the Power of a Power Rule:</strong>
+                    <div class="mt-1 p-2 rounded bg-slate-900 font-serif text-xs text-sky-300">
+                      (<span class="italic">w</span><sup>5</sup>)<sup>4</sup> = <span class="italic">w</span><sup>5 &middot; 4</sup> = <span class="italic">w</span><sup>20</sup>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">3</span>
+                  <div>
+                    <strong class="text-white">Apply the Quotient Rule:</strong>
+                    <div class="mt-1 p-2 rounded bg-slate-900 font-serif text-xs text-sky-300">
+                      <span class="fraction"><span class="top"><span class="italic">w</span><sup>12</sup></span><span class="bottom"><span class="italic">w</span><sup>20</sup></span></span> = <span class="italic">w</span><sup>12 &minus; 20</sup> = <span class="italic">w</span><sup>&minus;8</sup>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-indigo-900/80 text-indigo-300 font-bold flex items-center justify-center shrink-0 text-xs">4</span>
+                  <div>
+                    <strong class="text-white">Rewrite with positive exponent:</strong>
+                    <span class="text-emerald-400 font-bold text-lg font-serif ml-2"><span class="fraction"><span class="top">1</span><span class="bottom"><span class="italic">w</span><sup>8</sup></span></span></span>
+                  </div>
+                </div>
+              </div>
+            `,
+            audio: "Step 1: In the numerator, 3 plus 9 gives w to the twelfth. Step 2: In the denominator, 5 times 4 gives w to the twentieth. Step 3: Subtract exponents 12 minus 20 to get w to the negative 8. Step 4: Write with a positive exponent as 1 over w to the eighth."
+          }
+        }
+      }
+    ];
+
+    // State Variables
+    let currentProblemIdx = 0;
+    let currentScaffold = 'hint1';
+    let currentFilter = 'all';
+    let masteredProblems = new Set();
+    let selectedFemaleVoice = null;
+    let speechTimer = null;
+    let isSpeaking = false;
+
+    // DOM Elements
+    const problemListContainer = document.getElementById('problemList');
+    const activeProblemNumber = document.getElementById('activeProblemNumber');
+    const activeProblemCategory = document.getElementById('activeProblemCategory');
+    const activeProblemTitle = document.getElementById('activeProblemTitle');
+    const activeProblemMath = document.getElementById('activeProblemMath');
+    const activeHelpBadge = document.getElementById('activeHelpBadge');
+    const scaffoldDisplayBox = document.getElementById('scaffoldDisplayBox');
+    const studentAnswerInput = document.getElementById('studentAnswerInput');
+    const checkAnswerBtn = document.getElementById('checkAnswerBtn');
+    const answerFeedback = document.getElementById('answerFeedback');
+    const masteryScore = document.getElementById('masteryScore');
+    const prevProbBtn = document.getElementById('prevProbBtn');
+    const nextProbBtn = document.getElementById('nextProbBtn');
+    const speakHelpBtn = document.getElementById('speakHelpBtn');
+    const nextHintShortcutBtn = document.getElementById('nextHintShortcutBtn');
+    const voiceNarrateBtn = document.getElementById('voiceNarrateBtn');
+
+    // Scratchpad elements
+    const scratchpadBtn = document.getElementById('scratchpadBtn');
+    const scratchpadModal = document.getElementById('scratchpadModal');
+    const closeScratchpadBtn = document.getElementById('closeScratchpadBtn');
+    const doneScratchpadBtn = document.getElementById('doneScratchpadBtn');
+    const clearScratchpadBtn = document.getElementById('clearScratchpadBtn');
+    const scratchpadArea = document.getElementById('scratchpadArea');
+
+    // Scaffold buttons & filter tabs
+    const scaffoldButtons = document.querySelectorAll('.scaffold-btn');
+    const filterTabs = document.querySelectorAll('.filter-tab');
+
+    // Lady's Voice Setup
+    function setupVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || voices.length === 0) return;
+
+      const keywords = ['zira', 'samantha', 'victoria', 'karen', 'jenny', 'aria', 'female', 'catherine', 'hazel', 'susan'];
+      for (const kw of keywords) {
+        const found = voices.find(v => v.lang.startsWith('en') && v.name.toLowerCase().includes(kw));
+        if (found) {
+          selectedFemaleVoice = found;
+          return;
+        }
+      }
+      selectedFemaleVoice = voices.find(v => v.lang.startsWith('en') && !/david|mark|george|guy|male/i.test(v.name)) || voices[0];
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = setupVoice;
+      setupVoice();
+    }
+
+    // Anti-Echo Speech Manager
+    function stopSpeech() {
+      if (speechTimer) {
+        clearTimeout(speechTimer);
+        speechTimer = null;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      isSpeaking = false;
+    }
+
+    function speakCurrentScaffold() {
+      if (!('speechSynthesis' in window)) return;
+      stopSpeech();
+
+      // Async cancellation buffer (60ms) to prevent Windows SAPI speech echo
+      speechTimer = setTimeout(() => {
+        if (!selectedFemaleVoice) setupVoice();
+        const prob = problemData[currentProblemIdx];
+        const audioText = prob.hints[currentScaffold]?.audio || "Select a hint above.";
+
+        const utterance = new SpeechSynthesisUtterance(audioText);
+        if (selectedFemaleVoice) utterance.voice = selectedFemaleVoice;
+        utterance.pitch = 1.15;
+        utterance.rate = 1.0;
+
+        utterance.onstart = () => { isSpeaking = true; };
+        utterance.onend = () => { isSpeaking = false; };
+        utterance.onerror = (e) => {
+          console.warn("Speech error:", e);
+          isSpeaking = false;
+        };
+
+        window.speechSynthesis.speak(utterance);
+      }, 60);
+    }
+
+    // Render Problem List in Sidebar
+    function renderProblemList() {
+      problemListContainer.innerHTML = '';
+      
+      problemData.forEach((prob, idx) => {
+        if (currentFilter !== 'all' && prob.category !== currentFilter) return;
+
+        const isCurrent = idx === currentProblemIdx;
+        const isMastered = masteredProblems.has(prob.id);
+
+        const card = document.createElement('div');
+        card.className = `p-3 rounded-xl border cursor-pointer transition flex items-center justify-between ${
+          isCurrent 
+            ? 'bg-indigo-950/70 border-indigo-500 shadow-md' 
+            : 'bg-slate-950/60 border-slate-800 hover:border-slate-700 hover:bg-slate-900/60'
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-center space-x-2.5 truncate">
+            <span class="w-6 h-6 rounded-lg ${isMastered ? 'bg-emerald-900 text-emerald-300' : 'bg-slate-800 text-slate-300'} font-mono text-xs flex items-center justify-center font-bold">
+              ${isMastered ? '✓' : prob.id}
+            </span>
+            <div class="truncate">
+              <div class="text-xs font-semibold ${isCurrent ? 'text-indigo-300' : 'text-slate-200'} truncate">${prob.topic}</div>
+              <div class="text-[10px] text-slate-400 truncate">${prob.source}</div>
+            </div>
+          </div>
+          <span class="text-xs text-slate-500">&rarr;</span>
+        `;
+
+        card.addEventListener('click', () => {
+          selectProblem(idx);
+        });
+
+        problemListContainer.appendChild(card);
+      });
+    }
+
+    // Render Current Workspace
+    function renderCurrentWorkspace() {
+      const prob = problemData[currentProblemIdx];
+      
+      activeProblemNumber.innerText = `Problem ${prob.id} of ${problemData.length}`;
+      activeProblemCategory.innerText = `${prob.source} • ${prob.topic}`;
+      activeProblemTitle.innerText = prob.questionText;
+      activeProblemMath.innerHTML = prob.mathHtml;
+
+      studentAnswerInput.value = '';
+      answerFeedback.className = 'mt-3 hidden text-xs p-3 rounded-xl border transition-all duration-300';
+      answerFeedback.innerHTML = '';
+
+      renderProblemList();
+      renderScaffoldContent();
+    }
+
+    // Render Active Scaffolding Content
+    function renderScaffoldContent() {
+      const prob = problemData[currentProblemIdx];
+      const hintData = prob.hints[currentScaffold];
+
+      const badgeLabels = {
+        hint1: "Hint 1: Key Concept",
+        hint2: "Hint 2: Step Setup",
+        hint3: "Hint 3: Execution",
+        hint4: "Hint 4: Simplification",
+        answer: "Final Answer (Result Only)",
+        solution: "Complete Step-by-Step Solution"
+      };
+      activeHelpBadge.innerText = badgeLabels[currentScaffold] || "Help Tier";
+
+      scaffoldButtons.forEach(btn => {
+        if (btn.dataset.scaffold === currentScaffold) {
+          btn.classList.add('active', 'border-indigo-400', 'bg-indigo-950/60');
+          btn.classList.remove('border-slate-700', 'bg-slate-800');
+        } else {
+          btn.classList.remove('active', 'border-indigo-400', 'bg-indigo-950/60');
+          btn.classList.add('border-slate-700', 'bg-slate-800');
+        }
+      });
+
+      if (!hintData) return;
+
+      scaffoldDisplayBox.innerHTML = `
+        <div class="space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <span class="text-xs font-bold text-slate-300">${hintData.title}</span>
+            <span class="text-[11px] text-slate-400 font-mono">Tier: ${currentScaffold.toUpperCase()}</span>
+          </div>
+          <div>
+            ${hintData.content}
+          </div>
+        </div>
+      `;
+    }
+
+    // Problem Navigation
+    function selectProblem(index) {
+      if (index < 0 || index >= problemData.length) return;
+      stopSpeech();
+      currentProblemIdx = index;
+      currentScaffold = 'hint1';
+      renderCurrentWorkspace();
+    }
+
+    // Scaffold selection buttons click handlers (clean render, stops previous voice to eliminate echo)
+    scaffoldButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        stopSpeech();
+        currentScaffold = btn.dataset.scaffold;
+        renderScaffoldContent();
+      });
+    });
+
+    // Next help tier shortcut
+    nextHintShortcutBtn.addEventListener('click', () => {
+      const order = ['hint1', 'hint2', 'hint3', 'hint4', 'answer', 'solution'];
+      const nextIdx = (order.indexOf(currentScaffold) + 1) % order.length;
+      currentScaffold = order[nextIdx];
+      renderScaffoldContent();
+      speakCurrentScaffold();
+    });
+
+    // Check Answer Logic
+    checkAnswerBtn.addEventListener('click', () => {
+      const userRaw = studentAnswerInput.value.trim().toLowerCase().replace(/\s+/g, '');
+      const prob = problemData[currentProblemIdx];
+      
+      if (!userRaw) {
+        showFeedback(false, "Please enter an answer before checking.");
+        return;
+      }
+
+      const isCorrect = prob.acceptedAnswers.some(ans => {
+        const cleanAns = ans.trim().toLowerCase().replace(/\s+/g, '');
+        return userRaw === cleanAns;
+      });
+
+      if (isCorrect) {
+        masteredProblems.add(prob.id);
+        masteryScore.innerText = masteredProblems.size;
+        showFeedback(true, `Great job! "${studentAnswerInput.value}" is correct! Ready for the next problem.`);
+        renderProblemList();
+      } else {
+        showFeedback(false, `Not quite. Check your exponent signs/rules or click Hint 1 or Hint 2 above for guidance!`);
+      }
+    });
+
+    function showFeedback(success, msg) {
+      answerFeedback.classList.remove('hidden', 'bg-emerald-950/70', 'border-emerald-600', 'text-emerald-200', 'bg-rose-950/70', 'border-rose-600', 'text-rose-200', 'bg-amber-950/70', 'border-amber-600', 'text-amber-200');
+      
+      if (success) {
+        answerFeedback.classList.add('bg-emerald-950/70', 'border-emerald-600', 'text-emerald-200');
+        answerFeedback.innerHTML = `<strong>✓ Correct!</strong> ${msg}`;
+      } else {
+        answerFeedback.classList.add('bg-amber-950/70', 'border-amber-600', 'text-amber-200');
+        answerFeedback.innerHTML = `<strong>Try again:</strong> ${msg}`;
+      }
+    }
+
+    // Category Filter Handlers
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        filterTabs.forEach(t => {
+          t.classList.remove('active', 'bg-indigo-600', 'text-white');
+          t.classList.add('bg-slate-800', 'text-slate-300');
+        });
+        tab.classList.add('active', 'bg-indigo-600', 'text-white');
+        tab.classList.remove('bg-slate-800', 'text-slate-300');
+
+        currentFilter = tab.dataset.filter;
+        renderProblemList();
+      });
+    });
+
+    // Prev / Next Problem Handlers
+    prevProbBtn.addEventListener('click', () => selectProblem(currentProblemIdx - 1));
+    nextProbBtn.addEventListener('click', () => selectProblem(currentProblemIdx + 1));
+
+    // Audio Buttons
+    speakHelpBtn.addEventListener('click', speakCurrentScaffold);
+    voiceNarrateBtn.addEventListener('click', () => {
+      speakCurrentScaffold();
+    });
+
+    // Scratchpad Modal Handlers
+    scratchpadBtn.addEventListener('click', () => scratchpadModal.classList.remove('hidden'));
+    closeScratchpadBtn.addEventListener('click', () => scratchpadModal.classList.add('hidden'));
+    doneScratchpadBtn.addEventListener('click', () => scratchpadModal.classList.add('hidden'));
+    clearScratchpadBtn.addEventListener('click', () => { scratchpadArea.value = ''; });
+
+    // Keyboard Shortcuts (ignores typing in input/textarea)
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+      if (e.key === 'ArrowRight') {
+        if (currentProblemIdx < problemData.length - 1) selectProblem(currentProblemIdx + 1);
+      } else if (e.key === 'ArrowLeft') {
+        if (currentProblemIdx > 0) selectProblem(currentProblemIdx - 1);
+      } else if (e.key === '1') {
+        currentScaffold = 'hint1';
+        renderScaffoldContent();
+      } else if (e.key === '2') {
+        currentScaffold = 'hint2';
+        renderScaffoldContent();
+      } else if (e.key === '3') {
+        currentScaffold = 'hint3';
+        renderScaffoldContent();
+      } else if (e.key === '4') {
+        currentScaffold = 'hint4';
+        renderScaffoldContent();
+      } else if (e.key === '5') {
+        currentScaffold = 'answer';
+        renderScaffoldContent();
+      } else if (e.key === '6') {
+        currentScaffold = 'solution';
+        renderScaffoldContent();
+      }
+    });
+
+    // Initial render
+    renderCurrentWorkspace();
+  </script>
+</body>
+</html>
